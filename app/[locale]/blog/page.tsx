@@ -9,6 +9,7 @@ import { SiteHeader, SiteFooter } from '@/components/site-header'
 export const metadata: Metadata = {
   title: '블로그 - QR코드 바코드 스캐너 활용 가이드',
   description: 'QR코드, 바코드 스캐너 활용법, 재고관리 팁, 물류 효율화 방법 등 실무에 도움되는 글을 모았어요.',
+  alternates: { canonical: 'https://scanview.app/blog' },
   openGraph: {
     title: '블로그 | QR Scanner Pro',
     description: 'QR코드, 바코드 스캐너 활용법과 재고관리 팁',
