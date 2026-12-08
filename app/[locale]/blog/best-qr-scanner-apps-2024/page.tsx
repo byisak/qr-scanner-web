@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   title: '2024년 최고의 QR코드 스캐너 앱 비교 - 재고관리용 추천',
   description: '재고관리, 물류, 창고 업무에 적합한 QR코드 스캐너 앱 5개를 비교합니다. QR Scanner Pro, Scandit, Orca Scan 등의 기능, 가격, 장단점을 분석했습니다.',
   keywords: 'QR스캐너 비교, 바코드 앱 추천, 재고관리 앱, QR Scanner Pro, Scandit, Orca Scan',
+  alternates: { canonical: 'https://scanview.app/blog/best-qr-scanner-apps-2024' },
   openGraph: {
     title: '2024년 최고의 QR코드 스캐너 앱 비교',
     description: '재고관리용 QR/바코드 스캐너 앱 5개 비교 분석',
