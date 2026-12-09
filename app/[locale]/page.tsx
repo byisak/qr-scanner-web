@@ -49,11 +49,9 @@ export const metadata: Metadata = {
     images: ['https://scanview.app/og-image.png'],
   },
   alternates: {
+    // localePrefix: 'never' — 모든 언어가 같은 URL이라 /en 같은 언어별 주소가 없다.
+    // 존재하지 않는 /en 을 가리키는 hreflang은 제거하고 canonical만 둔다.
     canonical: 'https://scanview.app',
-    languages: {
-      'ko-KR': 'https://scanview.app',
-      'en-US': 'https://scanview.app/en',
-    },
   },
   robots: {
     index: true,
