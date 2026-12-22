@@ -1,8 +1,16 @@
 // lib/auth.ts - 인증 유틸리티
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 
-// 환경 변수에서 시크릿 키 가져오기
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-in-production';
+// 서명 키. 저장소에 적힌 기본값으로 서명하면 누구나 토큰을 위조할 수 있으므로 기본값을 두지 않는다.
+// 모듈을 읽을 때가 아니라 쓸 때 확인한다 (빌드 단계에는 환경 변수가 없을 수 있다).
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET 환경 변수가 설정되지 않았습니다.');
+  }
+  return secret;
+}
+
 const JWT_ACCESS_EXPIRY = 60 * 60; // 1시간 (초)
 const JWT_REFRESH_EXPIRY = 30 * 24 * 60 * 60; // 30일 (초)
 
@@ -43,7 +51,7 @@ function base64UrlDecode(str: string): string {
  * JWT 서명 생성
  */
 function createSignature(header: string, payload: string): string {
-  const hmac = createHmac('sha256', JWT_SECRET);
+  const hmac = createHmac('sha256', getJwtSecret());
   hmac.update(`${header}.${payload}`);
   return base64UrlEncode(hmac.digest('base64'));
 }
@@ -126,7 +134,7 @@ export function verifyAccessToken(token: string): JWTPayload | null {
 const SESSION_ACCESS_EXPIRY = 12 * 60 * 60; // 12시간 (초)
 
 function createSessionAccessSignature(data: string): string {
-  const hmac = createHmac('sha256', `${JWT_SECRET}:session-access`);
+  const hmac = createHmac('sha256', `${getJwtSecret()}:session-access`);
   hmac.update(data);
   return base64UrlEncode(hmac.digest('base64'));
 }
